@@ -218,3 +218,17 @@ export const defaultPortfolio: PortfolioData = {
     formEndpoint: "",
   },
 };
+
+// Named exports keep the public page compatible with the data-driven shape
+// while the admin/editor continues to use the complete portfolio object.
+export const {
+  site,
+  hero,
+  about,
+  education,
+  experiences,
+  projects,
+  skillCategories,
+  socialLinks,
+  contactInfo,
+} = defaultPortfolio;
