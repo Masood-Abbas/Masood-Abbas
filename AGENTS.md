@@ -9,9 +9,9 @@ This repository is a personal portfolio for Masood Abbas. Preserve the existing 
 ## Source of truth
 
 - Treat `src/data/portfolio.ts` as the source of truth for public portfolio content.
-- Treat the route tree in `src/App.tsx` as authoritative. It currently exposes `/` and the not-found fallback.
+- Treat the route tree in `src/App.tsx` as authoritative. It currently exposes `/`, `/admin`, and the not-found fallback.
 - Treat `src/index.css` and Tailwind configuration as the source of truth for the visual system.
-- Do not describe the legacy/admin-oriented Supabase tables as active UI features unless the route and data access are implemented.
+- The admin panel saves portfolio edits in browser storage; it does not read or write the legacy/admin-oriented Supabase tables.
 
 ## Implementation rules
 
@@ -33,7 +33,8 @@ This repository is a personal portfolio for Masood Abbas. Preserve the existing 
 
 ## Common pitfalls
 
-- The contact form calls the `submit-contact` Edge Function; it does not write directly from the browser.
+- By default, the contact form calls the `submit-contact` Edge Function; it does not write directly to a table from the browser. An admin-configured form endpoint can override this.
+- The admin inbox contains only messages sent from the same browser; it does not read Supabase contact submissions.
 - The optional transactional-email function may not exist in every environment.
 - The static CV path is `/Masood_Abbas.pdf` and the file lives in `public/`.
 - Database migrations contain more planned/admin-oriented tables than the current frontend consumes.

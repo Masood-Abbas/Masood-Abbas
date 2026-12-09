@@ -59,11 +59,17 @@ npm run test:watch
 - Database migrations: `supabase/migrations/` and `drizzle/migrations/`
 - Static assets and CV: `public/`
 
-The current route tree contains `/` and a catch-all not-found route. Do not assume an admin route is available: the current public UI reads its display data from the local TypeScript data file.
+The route tree contains `/`, `/admin`, and a catch-all not-found route. The bundled portfolio content lives in `src/data/portfolio.ts`.
+
+## Admin panel
+
+Visit `/admin` to edit portfolio content. The panel saves edits in this browser's local storage, and the public page in the same browser reflects them immediately. Use **Settings → Export portfolio.ts**, replace `src/data/portfolio.ts` with the downloaded file, and redeploy to publish edits for every visitor. The panel also supports JSON backup and import.
+
+The password gate is browser-local and does not provide server-side access control. The default password appears on the first-run login screen; change it in Settings. Do not store secrets in portfolio content. The inbox contains only messages sent from the same browser; it does not load submissions from Supabase.
 
 ## Contact form
 
-The form validates name, email, and message in the browser, then invokes the `submit-contact` Supabase Edge Function. The function validates and stores the submission in `contact_submissions` and attempts to invoke the optional `send-transactional-email` function. Email delivery failure does not prevent the submission from being stored.
+The form validates name, email, and message in the browser, then invokes the `submit-contact` Supabase Edge Function by default. The function validates and stores the submission in `contact_submissions` and attempts to invoke the optional `send-transactional-email` function. Email delivery failure does not prevent the submission from being stored. Settings can override the default with a JSON form endpoint.
 
 To work on this flow locally, deploy the matching Supabase migration and function, then verify both a successful submission and a rejected invalid request.
 
