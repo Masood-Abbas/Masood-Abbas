@@ -2,14 +2,10 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import App from "@/App";
 import { loadPortfolio, savePortfolio } from "@/data/store";
-import { supabase } from "@/integrations/supabase/client";
 
 // The WebGL background cannot render in jsdom; the page content is what matters here.
 vi.mock("@/components/3d/Interactive3DBackground", () => ({
   default: () => null,
-}));
-vi.mock("@/integrations/supabase/client", () => ({
-  supabase: { functions: { invoke: vi.fn() } },
 }));
 
 beforeEach(() => {
@@ -56,20 +52,39 @@ describe("public site", () => {
     expect(screen.queryByText(/Welcome back/i)).not.toBeInTheDocument();
   });
 
-  it("sends contact messages to Supabase and records a local inbox copy", async () => {
-    vi.mocked(supabase.functions.invoke).mockResolvedValueOnce({ data: { success: true }, error: null });
+  it("saves contact messages locally when no form endpoint is configured", async () => {
     render(<App />);
 
     fireEvent.change(screen.getByLabelText("Your Name"), { target: { value: "Visitor" } });
     fireEvent.change(screen.getByLabelText("Your Email"), { target: { value: "visitor@example.com" } });
     fireEvent.change(screen.getByLabelText("Message"), { target: { value: "Hello Masood" } });
-    fireEvent.click(screen.getByRole("button", { name: "Send Message" }));
+    fireEvent.click(screen.getByRole("button", { name: "Save Message Locally" }));
 
     await waitFor(() => {
-      expect(supabase.functions.invoke).toHaveBeenCalledWith("submit-contact", {
-        body: { name: "Visitor", email: "visitor@example.com", message: "Hello Masood" },
-      });
       expect(JSON.parse(localStorage.getItem("portfolio-messages-v1") ?? "[]")).toHaveLength(1);
     });
+  });
+
+  it("posts contact messages to a configured form endpoint", async () => {
+    const data = loadPortfolio();
+    data.settings.formEndpoint = "https://form.example/submit";
+    savePortfolio(data);
+    const fetchMock = vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(new Response(null, { status: 200 }));
+    try {
+      render(<App />);
+      fireEvent.change(screen.getByLabelText("Your Name"), { target: { value: "Visitor" } });
+      fireEvent.change(screen.getByLabelText("Your Email"), { target: { value: "visitor@example.com" } });
+      fireEvent.change(screen.getByLabelText("Message"), { target: { value: "Hello Masood" } });
+      fireEvent.click(screen.getByRole("button", { name: "Send Message" }));
+
+      await waitFor(() => {
+        expect(fetchMock).toHaveBeenCalledWith("https://form.example/submit", expect.objectContaining({
+          method: "POST",
+        }));
+        expect(JSON.parse(localStorage.getItem("portfolio-messages-v1") ?? "[]")).toHaveLength(1);
+      });
+    } finally {
+      fetchMock.mockRestore();
+    }
   });
 });

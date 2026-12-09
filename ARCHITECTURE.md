@@ -13,10 +13,8 @@ Browser
       └─ lazy Three.js background
 
 Contact form
-  └─ Supabase browser client
-      └─ submit-contact Edge Function
-          ├─ validates and inserts contact_submissions
-          └─ optionally invokes send-transactional-email
+  ├─ configured JSON POST endpoint (when set)
+  └─ browser-local message copy
 ```
 
 ## Application entry points
@@ -29,11 +27,9 @@ Contact form
 
 ## Data ownership
 
-The bundled portfolio content lives in `src/data/portfolio.ts`. `PortfolioProvider` loads browser-local edits over those defaults, so the public page and admin panel in the same browser share content. Publishing edits for every visitor requires exporting the updated source file and redeploying. Updating the database alone will not change the public page today.
+The bundled portfolio content lives in `src/data/portfolio.ts`. `PortfolioProvider` loads browser-local edits over those defaults, so the public page and admin panel in the same browser share content. Publishing edits for every visitor requires exporting the updated source file and redeploying.
 
-Supabase is currently used by the contact submission flow. `src/integrations/supabase/types.ts` supplies generated TypeScript types for the client.
-
-The SQL under `supabase/migrations/` includes contact storage, role/RLS helpers, media policies, and a broader portfolio schema. The admin panel does not use that broader schema. Its password gate and content storage run in the browser; its inbox includes only messages submitted from that browser.
+The contact form posts to an admin-configured endpoint when present. Without one, messages are saved only in the visitor's browser and are not delivered. The admin panel's password gate and content storage run in the browser; its inbox contains only messages saved from that browser.
 
 ## Styling and interaction
 

@@ -21,7 +21,6 @@ import SectionHeading from "@/components/ui/SectionHeading";
 import { useToast } from "@/hooks/use-toast";
 import { usePortfolio } from "@/data/PortfolioContext";
 import { getIcon } from "@/data/icons";
-import { supabase } from "@/integrations/supabase/client";
 
 const Interactive3DBackground = lazy(() => import("@/components/3d/Interactive3DBackground"));
 
@@ -92,17 +91,17 @@ const Home = () => {
           body: JSON.stringify({ ...values, _subject: `Portfolio message from ${values.name}` }),
         });
         if (!response.ok) throw new Error("The form service rejected the message");
-      } else {
-        const { data: result, error } = await supabase.functions.invoke("submit-contact", {
-          body: values,
-        });
-        if (error || result?.error) throw new Error(error?.message ?? result.error);
       }
 
       // The admin inbox is a local record of messages sent from this browser.
       addMessage(values);
 
-      toast({ title: "Thank you! Your message has been sent successfully." });
+      toast(endpoint
+        ? { title: "Thank you! Your message has been sent successfully." }
+        : {
+            title: "Message saved in this browser only",
+            description: "Use the email link to contact me, or configure a form endpoint in the admin panel.",
+          });
       setFormData({ name: "", email: "", message: "" });
     } catch {
       toast({
@@ -663,8 +662,13 @@ const Home = () => {
                   </div>
                   <Button type="submit" disabled={isSubmitting} className="w-full gap-2 glow-box">
                     {isSubmitting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
-                    {isSubmitting ? "Sending..." : "Send Message"}
+                    {isSubmitting ? "Sending..." : settings.formEndpoint.trim() ? "Send Message" : "Save Message Locally"}
                   </Button>
+                  {!settings.formEndpoint.trim() && (
+                    <p className="text-sm text-muted-foreground">
+                      This saves only in your browser. Use the email link in Contact Information to reach me.
+                    </p>
+                  )}
                 </div>
               </form>
             </motion.div>

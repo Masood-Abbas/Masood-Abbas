@@ -7,7 +7,7 @@ npm install
 npm run dev
 ```
 
-The repository currently includes a local `.env`; do not copy its values into documentation or commit new secrets. The browser needs `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` for the contact form.
+No environment variables are required for the browser-local portfolio. Configure a form endpoint in Admin Settings and publish the exported portfolio data if contact messages should be delivered.
 
 ## Validation
 
@@ -21,18 +21,9 @@ npm run build
 
 Vitest uses a jsdom environment and `src/test/setup.ts`. Tests are discovered under `src/**/*.{test,spec}.{ts,tsx}`.
 
-## Supabase work
+## Contact form
 
-The browser invokes `submit-contact`. The function expects `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` in the Supabase environment, inserts into `contact_submissions`, and may call `send-transactional-email`.
-
-When changing the database:
-
-1. Add a forward-only migration under `supabase/migrations/`.
-2. Keep RLS and grants explicit.
-3. Update generated client types when the client-facing schema changes.
-4. Test anonymous contact submission and unauthorized reads.
-
-Do not put service-role keys in `VITE_*` variables or frontend code.
+The form saves messages in the visitor's browser when no endpoint is configured. With an endpoint, it sends a JSON POST and keeps a local copy after a successful response. An admin setting is local to that browser until the updated `portfolio.ts` is exported and redeployed.
 
 ## Visual checks
 
@@ -48,6 +39,6 @@ For UI work, check:
 ## Troubleshooting
 
 - If aliases fail, confirm Vite and Vitest both map `@` to `src`.
-- If the contact form fails, check browser environment variables, deployed function availability, migration state, and Supabase function logs.
+- If a configured contact form fails, check the endpoint URL, its CORS rules, and the response status.
 - If the 3D background causes issues, temporarily inspect the page with the lazy background disabled; core page content should remain usable.
 - If a build fails after a dependency update, remove only the relevant install artifacts and reinstall using the lockfile-compatible package manager; do not delete user data or reset unrelated changes.

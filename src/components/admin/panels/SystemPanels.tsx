@@ -171,7 +171,7 @@ export function MessagesPanel() {
     <div className="space-y-6">
       <AdminCard
         title="Inbox"
-        description="Messages sent from this browser are kept here. Other visitors' submissions are stored by the Supabase contact function."
+        description="Messages saved from this browser are kept here. Messages from other visitors are available only through a configured form endpoint."
         actions={
           messages.length > 0 ? (
             <Button variant="outline" size="sm" className="gap-2" onClick={() => setConfirmClear(true)}>
@@ -402,7 +402,7 @@ export function SettingsPanel() {
               update((draft) => ({ ...draft, settings: { ...draft.settings, formEndpoint } }))
             }
             placeholder="https://formspree.io/f/your-id"
-            help="A Formspree-style endpoint that accepts JSON POSTs. When empty, the form uses the Supabase contact function."
+            help="A Formspree-style endpoint that accepts JSON POSTs. When empty, the form saves messages in the visitor's browser only. Export portfolio.ts and redeploy to publish this setting."
           />
           <p className="text-xs text-muted-foreground">
             Messages submitted in this browser appear in the Messages tab so you can test the form.
