@@ -22,6 +22,8 @@ npm run dev
 
 The Vite server uses port `8080` by default. Override it with Vite options if needed.
 
+For Vercel deployments, `vercel.json` rewrites direct visits to client-side routes such as `/admin` to `index.html`. Deploy the branch containing that file and the `/admin` route for direct links and refreshes to work.
+
 ## Common commands
 
 ```bash
