@@ -1,92 +1,21 @@
 // ============================================================
-//  PORTFOLIO DATA FILE  —  the default content of your website
-//  The admin page (/admin) edits a copy of this data in the
-//  browser. This file is the starting content / factory reset.
+//  DEFAULT PORTFOLIO CONTENT
+//  This is the seed content and the "Reset to defaults" target.
+//  The admin portal edits a saved copy of this data in the
+//  browser; use Admin → Settings → "Export portfolio.ts" to
+//  write your edits back into this file for a deployment.
 // ============================================================
 
-export interface LinkItem {
-  icon: string; // icon name, see src/data/icons.tsx
-  label: string;
-  href: string;
-}
-
-export interface ContactItem {
-  icon: string;
-  label: string;
-  value: string;
-  href: string | null;
-}
-
-export interface ExperienceItem {
-  title: string;
-  company: string;
-  period: string;
-  responsibilities: string[];
-}
-
-export interface EducationItem {
-  degree: string;
-  institution: string;
-  period: string;
-}
-
-export interface ProjectItem {
-  title: string;
-  category: string;
-  description: string;
-  features: string[];
-  technologies: string[];
-  github: string | null;
-  githubFrontend: string | null;
-  githubBackend: string | null;
-}
-
-export interface SkillCategoryItem {
-  title: string;
-  icon: string;
-  skills: string[];
-}
-
-export interface AboutDetail {
-  icon: string;
-  label: string;
-  value: string;
-}
-
-export interface PortfolioData {
-  site: {
-    firstName: string;
-    lastName: string;
-    cvPath: string;
-  };
-  hero: {
-    badge: string;
-    showBadge: boolean;
-    name: string;
-    description: string;
-    techTags: string[];
-    showTechTags: boolean;
-    cta: { text: string; href: string };
-    secondaryCta: { text: string; href: string; show: boolean };
-    showSocials: boolean;
-  };
-  about: {
-    paragraphs: string[];
-    details: AboutDetail[];
-  };
-  education: EducationItem[];
-  experiences: ExperienceItem[];
-  projects: ProjectItem[];
-  skillCategories: SkillCategoryItem[];
-  socialLinks: LinkItem[];
-  contactInfo: ContactItem[];
-}
+import type { PortfolioData } from "./portfolio-types";
 
 export const defaultPortfolio: PortfolioData = {
   site: {
     firstName: "Masood",
     lastName: "Abbas",
     cvPath: "/Masood_Abbas.pdf",
+    siteTitle: "Masood Abbas | MERN Stack Developer | Full-Stack Web Developer",
+    metaDescription:
+      "Masood Abbas - MERN Stack Developer specializing in React.js, Node.js, MongoDB, and Express.js. Building efficient, scalable, and user-friendly web applications.",
   },
 
   hero: {
@@ -97,12 +26,42 @@ export const defaultPortfolio: PortfolioData = {
       "I build efficient, user-friendly web applications with modern technologies. Passionate about creating seamless digital experiences.",
     techTags: ["React.js", "Node.js", "MongoDB", "Express.js", "TypeScript"],
     showTechTags: true,
-    cta: { text: "Get In Touch", href: "#contact" },
-    secondaryCta: { text: "Download CV", href: "/Masood_Abbas.pdf", show: true },
+    ctaText: "Get In Touch",
+    ctaHref: "#contact",
+    secondaryCtaText: "Download CV",
+    secondaryCtaHref: "/Masood_Abbas.pdf",
+    showSecondaryCta: true,
     showSocials: true,
   },
 
+  sections: {
+    about: {
+      title: "About Me",
+      subtitle: "Get to know more about my background and expertise",
+    },
+    experience: {
+      title: "Experience",
+      subtitle: "My professional journey and career highlights",
+    },
+    projects: {
+      title: "Projects",
+      subtitle: "Featured work showcasing my development expertise",
+    },
+    skills: {
+      title: "Skills",
+      subtitle: "Technologies and tools I work with",
+    },
+    contact: {
+      title: "Get In Touch",
+      subtitle: "Have a project in mind? Let's work together!",
+      intro:
+        "Feel free to reach out to me for any opportunities, collaborations, or just to say hello!",
+    },
+  },
+
   about: {
+    cardTitle: "Who I Am",
+    educationTitle: "Education",
     paragraphs: [
       "I am a passionate and dedicated MERN stack developer with a strong foundation in modern web technologies. With expertise in HTML5, CSS3, JavaScript (ES6), Node.js, Express.js, MongoDB, and React.js, I specialize in building scalable, high-performance web applications that deliver exceptional user experiences.",
       "My approach combines clean code practices with innovative problem-solving to create solutions that are both technically robust and user-friendly. I have hands-on experience developing full-stack applications, RESTful APIs, and real-time features using WebSockets and modern authentication systems.",
@@ -170,8 +129,17 @@ export const defaultPortfolio: PortfolioData = {
         "Order management and tracking",
         "Responsive design for all devices",
       ],
-      technologies: ["MongoDB", "Express.js", "React.js", "Node.js", "Redux Toolkit", "Google OAuth", "JWT", "REST API"],
-      github: null,
+      technologies: [
+        "MongoDB",
+        "Express.js",
+        "React.js",
+        "Node.js",
+        "Redux Toolkit",
+        "Google OAuth",
+        "JWT",
+        "REST API",
+      ],
+      github: "",
       githubFrontend: "https://github.com/Masood-Abbas/ecommerce-frontend.git",
       githubBackend: "https://github.com/Masood-Abbas/ecommerce-backend.git",
     },
@@ -189,8 +157,8 @@ export const defaultPortfolio: PortfolioData = {
       ],
       technologies: ["MongoDB", "Express.js", "React.js", "Node.js", "JWT", "WebSockets"],
       github: "https://github.com/Masood-Abbas/Social-Media-app.git",
-      githubFrontend: null,
-      githubBackend: null,
+      githubFrontend: "",
+      githubBackend: "",
     },
   ],
 
@@ -198,12 +166,29 @@ export const defaultPortfolio: PortfolioData = {
     {
       title: "Frontend",
       icon: "Code2",
-      skills: ["HTML5", "CSS3", "JavaScript (ES6)", "React.js", "Redux Toolkit", "Responsive Design", "Bootstrap", "Tailwind CSS"],
+      skills: [
+        "HTML5",
+        "CSS3",
+        "JavaScript (ES6)",
+        "React.js",
+        "Redux Toolkit",
+        "Responsive Design",
+        "Bootstrap",
+        "Tailwind CSS",
+      ],
     },
     {
       title: "Backend",
       icon: "Server",
-      skills: ["Node.js", "Express.js", "MongoDB", "RESTful APIs", "JWT Authentication", "Mongoose", "SQL"],
+      skills: [
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "RESTful APIs",
+        "JWT Authentication",
+        "Mongoose",
+        "SQL",
+      ],
     },
     {
       title: "Tools & Technologies",
@@ -219,8 +204,17 @@ export const defaultPortfolio: PortfolioData = {
   ],
 
   contactInfo: [
-    { icon: "Mail", label: "Email", value: "masoodabas421@gmail.com", href: "mailto:masoodabas421@gmail.com" },
+    {
+      icon: "Mail",
+      label: "Email",
+      value: "masoodabas421@gmail.com",
+      href: "mailto:masoodabas421@gmail.com",
+    },
     { icon: "Phone", label: "Phone", value: "0304 4606847", href: "tel:+923044606847" },
-    { icon: "MapPin", label: "Location", value: "Lahore, Punjab", href: null },
+    { icon: "MapPin", label: "Location", value: "Lahore, Punjab", href: "" },
   ],
+
+  settings: {
+    formEndpoint: "",
+  },
 };
