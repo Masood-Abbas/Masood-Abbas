@@ -136,6 +136,33 @@ export const PortfolioProvider = ({ children }: { children: ReactNode }) => {
     return () => window.removeEventListener("storage", onStorage);
   }, []);
 
+  // Refresh the dev preview automatically when src/data/portfolio.ts is updated on disk (e.g. via MCP).
+  useEffect(() => {
+    const hot = import.meta.hot;
+    if (!hot || typeof hot.on !== "function") return;
+
+    let active = true;
+    const onAfterUpdate = () => {
+      if (!active) return;
+      try {
+        if (localStorage.getItem(CONTENT_STORAGE_KEY)) return;
+      } catch {
+        return;
+      }
+      const next = loadPortfolio();
+      dataRef.current = next;
+      setData(next);
+    };
+
+    hot.on("vite:afterUpdate", onAfterUpdate);
+    return () => {
+      active = false;
+      if (typeof hot.off === "function") {
+        hot.off("vite:afterUpdate", onAfterUpdate);
+      }
+    };
+  }, []);
+
   const value = useMemo<PortfolioContextValue>(
     () => ({
       data,
