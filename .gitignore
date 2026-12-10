@@ -22,3 +22,10 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Environment & local MCP runtime state
+.env
+.env.*
+!.env.example
+.mcp-data/
+dist-mcp/

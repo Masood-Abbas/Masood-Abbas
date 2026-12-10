@@ -34,7 +34,14 @@ npm run preview   # Preview the production build locally
 npm run lint      # Run ESLint
 npm test          # Run the Vitest suite once
 npm run test:watch
+npm run mcp:dev   # Start the OAuth-secured MCP server in watch mode
+npm run mcp:start # Start the OAuth-secured MCP server
+npm run mcp:build # Compile the MCP server TypeScript sources
 ```
+
+## MCP Server (OAuth 2.1)
+
+An OAuth 2.1-secured MCP server in `mcp-server/` lets you read, add, update, reorder, delete, and back up every section of `src/data/portfolio.ts` from any OAuth-capable MCP client. See [mcp-server/README.md](mcp-server/README.md) for setup and usage.
 
 ## Where to make changes
 
